@@ -4,14 +4,13 @@ from database import engine, Base
 from models import Task
 from tasks import router as tasks_router
 
-# Create all database tables
 Base.metadata.create_all(bind=engine)
 
 # Initialize FastAPI app
 app = FastAPI(
     title="Task Management API",
-    description="A task management API built with FastAPI and SQL Server",
-    version="2.0.0"
+    description="Training ;roject",
+    version="1.0.0"
 )
 
 # Include task routes
@@ -22,7 +21,7 @@ app.include_router(tasks_router)
 async def not_found_handler(request, exc):
     return JSONResponse(
         status_code=404,
-        content={"detail": "Resource not found", "path": request.url.path}
+        content={"detail": "Endpoint not found", "path": request.url.path}
     )
 
 # Run the app
