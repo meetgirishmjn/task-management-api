@@ -116,28 +116,3 @@ def delete_task(task_id: int, db: Session = Depends(get_db)):
     db.delete(db_task)
     db.commit()
     return None
-
-
-# Bulk delete tasks (delete all completed tasks)
-@router.delete("/completed/all", status_code=200)
-def delete_completed_tasks(db: Session = Depends(get_db)):
-    """Delete all completed tasks"""
-    deleted_count = db.query(TaskModel).filter(TaskModel.status == "completed").delete()
-    db.commit()
-    return {"message": f"Deleted {deleted_count} completed tasks"}
-
-
-# Get task statistics
-@router.get("/stats/summary", response_model=dict)
-def get_task_stats(db: Session = Depends(get_db)):
-    """Get task statistics"""
-    total_tasks = db.query(TaskModel).count()
-    completed_tasks = db.query(TaskModel).filter(TaskModel.status == "completed").count()
-    pending_tasks = total_tasks - completed_tasks
-    
-    return {
-        "total_tasks": total_tasks,
-        "completed_tasks": completed_tasks,
-        "pending_tasks": pending_tasks,
-        "completion_percentage": round((completed_tasks / total_tasks * 100) if total_tasks > 0 else 0, 2)
-    }
