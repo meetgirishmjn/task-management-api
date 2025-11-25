@@ -12,7 +12,6 @@ class Status(str, Enum):
 
 
 class TaskBase(BaseModel):
-    """Base task schema with common fields"""
     title: str = Field(..., min_length=1, max_length=255, description="Task title")
     description: Optional[str] = Field(None, max_length=2000, description="Task description")
     status: Status = Field(Status.submitted, description="Task status")
@@ -20,7 +19,7 @@ class TaskBase(BaseModel):
     @validator('title')
     def title_not_empty(cls, v):
         if not v or not v.strip():
-            raise ValueError('Title cannot be empty or whitespace only')
+            raise ValueError('Title cannot be empty')
         return v.strip()
 
     @validator('description')
@@ -28,11 +27,6 @@ class TaskBase(BaseModel):
         if v:
             return v.strip()
         return v
-
-
-class TaskCreate(TaskBase):
-    """Schema for creating a new task"""
-    pass
 
 
 class TaskUpdate(BaseModel):
